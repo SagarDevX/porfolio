@@ -1,6 +1,7 @@
 "use client"
 import Container from "./container";
 import { IconBrandX, IconMail, IconBrandLinkedin, IconBrandGithub } from '@tabler/icons-react';
+import FigmaSelect from "./FigmaSelect";
 import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react"
@@ -44,15 +45,16 @@ const HomeClient = ({ posts }: { posts: Post[] }) => {
   const [hovered, setHovered] = useState<number | null>(null)
 
   return (
-    <Container className="min-h-screen flex flex-col gap-8">
-      <div className=" flex flex-row gap-4 pt-24 item">
-        <div className=" w-full flex flex-col sm:flex-row gap-1 justify-between ">
+    <Container className="min-h-screen flex flex-col gap-8 ">
+
+      <div className=" flex flex-row gap-4 mt-16 md:mt-8">
+        <div className=" w-full flex flex-col sm:flex-row gap-1 justify-between mt-16">
 
           <div>
             <h1 className="text-primary text-3xl sm:text-4xl font-semibold tracking-[-0.5]">
               Sagar Pundir
             </h1>
-            <div className="flex flex-row gap-2 text-sm text-secondary ">
+            <div className="flex flex-row gap-3 text-sm text-secondary ">
               <h2>•Developer</h2>
               <h2>•Builder</h2>
             </div>
@@ -95,30 +97,44 @@ const HomeClient = ({ posts }: { posts: Post[] }) => {
       </div>
 
       <div className="flex flex-col gap-4 text-secondary leading-loose text-base">
-        <h2>I'm a developer who loves to design - turning ideas into interfaces, design and code, end to end. I learned by breaking things,reading the docs and understanding how systems work under the surface.</h2>
-        <h2>I care about clean code, simple solutions, and shipping real products.</h2>
-        <h2>Into Tech, Gym, Books and Anime.</h2>
+        <p className="leading-[2.2]">
+          I'm a developer who loves to <FigmaSelect>design</FigmaSelect> and{" "}
+          <span className="rounded   px-2 py-0.5 font-mono text-[0.9em] text-emerald-600 bg-emerald-100">
+            &gt;code
+            <span className="ml-px inline-block h-0.5 w-[0.55em] animate-blink bg-current align-baseline" />
+          </span>
+          , turning ideas into interfaces from first sketch to shipped product. I
+          learned by breaking things, reading the docs, and figuring out how systems
+          work under the surface.
+        </p>
+        <p>
+          I care about clean code, simple solutions, and shipping real products.
+        </p>
+        <p>
+          I'm into tech, the gym, books, and anime.
+        </p>
+
       </div>
 
-      <div className="flex flex-col gap-0 ">
+      <div className="flex flex-col gap-0 pt-4 border-t border-gray-200 dark:border-neutral-800 ">
         <h1 className="text-xl text-primary font-bold text-shadow-2xs tracking-tight leading-tight">Builds</h1>
         <p className="text-secondary leading-loose text-base">Ideas turned into working code</p>
       </div>
       <Projects />
-      
-      <div>
+
+      <div className="pt-4 border-t border-gray-200 dark:border-neutral-800">
         <div className="flex flex-col gap-0">
           <h1 className="text-xl text-primary font-bold text-shadow-2xs tracking-tight leading-tight">Blogs</h1>
           <p className="text-secondary leading-loose text-base">What I learn, I write down.</p>
         </div>
         <BlogSection posts={posts} />
         <div className='w-full text-center mt-6'>
-                <Link href="/blog" className="text-sm border border-neutral-300 p-2 rounded-lg hover:shadow transition-all duration-300 ease-in-out ">
-                    Show all blogs
-                </Link>
-            </div>
+          <Link href="/blog" className="text-sm border border-neutral-300 p-2 rounded-lg hover:shadow transition-all duration-300 ease-in-out ">
+            Show all blogs
+          </Link>
+        </div>
       </div>
-      
+
       <TechStack />
       <Quote />
       <Footer />

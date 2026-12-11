@@ -21,7 +21,7 @@ const socialMedia = [
 ]
 const Footer = () => {
     return (
-        <div className="w-full flex flex-col md:flex-row  gap-8 my-8 pt-8 border-t border-0 border-secondary/30 ">
+        <div className="w-full flex flex-col md:flex-row  gap-8 my-8 pt-8 border-t border-0 border-neutral-200 dark:border-neutral-800">
             <div className=' text-secondary w-full md:w-1/2'>
                 <h1 className="font-normal text-shadow-2xs text-primary">GET IN TOUCH</h1>
                 <h1 className="tracking-tight mt-1 text-secondary">

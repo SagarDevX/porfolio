@@ -6,12 +6,14 @@
 @theme {
   --color-primary: var(--color-neutral-800);
   --color-secondary: var(--color-neutral-500);
+  --color-tertiary: var(--color-neutral-800);
 
 }
 
 .dark {
   --color-primary: var(--color-neutral-200);
   --color-secondary: var(--color-neutral-400);
+  --color-tertiary: var(--color-neutral-200);
 }
 
 .prose {
@@ -22,4 +24,10 @@
 .dark .prose {
   --tw-prose-headings: #ffffff;
   --tw-prose-links: #ffffff;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+.animate-blink {
+  animation: blink 1s steps(1) infinite;
 }

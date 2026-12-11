@@ -14,6 +14,7 @@ import {
   IconBrandNextjs,
   IconBrandTypescript,
   IconBrandGithub,
+  IconSparkles2   ,
 } from "@tabler/icons-react"
 
 type Project = {
@@ -30,19 +31,20 @@ const projects: Project[] = [
   {
     name: "ReScan",
     description:
-      "AI-powered resume analysis that identifies weaknesses, evaluates skills, and delivers actionable insights to help you stand out to recruiters.",
+      "AI-powered resume and portfolio analysis with actionable career insights.",
     href: "https://rescan-ai.vercel.app/",
     mediaType: "image",
     media: "/project%20media/rescan.png",
     tech: [
       { name: "Next.js", icon: IconBrandNextjs, color: "#000000" },
       { name: "Tailwind CSS", icon: IconBrandTailwind, color: "#38BDF8" },
+      { name: "Gemini API", icon: IconSparkles2 , color: "#EA4335" },
     ],
   },
   {
     name: "GitScope",
     description:
-      "An interactive GitHub profile explorer for discovering developers, exploring repositories, and analyzing coding statistics.",
+      "Explore developers, analyze repositories, and uncover GitHub insights.",
     href: "https://gitscope-x.vercel.app/",
     mediaType: "image",
     media: "/project%20media/gitscope.png",
@@ -55,7 +57,7 @@ const projects: Project[] = [
   {
     name: "CineZest",
     description:
-      "A Netflix-inspired movie discovery platform with search, genres, watchlists, authentication, and smooth animations.",
+      "Discover movies and manage personal watchlists.",
     href: "https://cinezest.vercel.app/",
     mediaType: "video",
     media: "/project%20media/cinezest%20video.mp4",
@@ -99,7 +101,7 @@ const Projects = () => {
   const MotionLink = motion(Link)
 
   return (
-    <div className="my-4">
+    <div className="mb-4 ">
       <motion.div
         variants={containerVariants}
         initial="hidden"
@@ -114,7 +116,7 @@ const Projects = () => {
             target="_blank"
             rel="noopener noreferrer"
             variants={cardVariants}
-            className="group size-full flex-wrap rounded-xl cursor-pointer transition-all duration-300 ease-in hover:shadow-[0px_4px_16px_rgba(17,17,26,0.1),0px_8px_24px_rgba(17,17,26,0.1),0px_16px_56px_rgba(17,17,26,0.1)]"
+            className="group size-full flex-wrap rounded-xl cursor-pointer transition-all duration-300 ease-in border border-transparent hover:border-neutral-300 dark:hover:border-neutral-800 hover:shadow-xs"
             onMouseEnter={() => {
               const video = videoRefs.current[idx]
 
@@ -132,7 +134,7 @@ const Projects = () => {
               }
             }}
           >
-            <div className="relative h-48 w-full overflow-hidden rounded-xl">
+            <div className="relative h-48 w-full scale-98 group-hover:scale-102 transition-transform duration-300 ease-in-out rounded-xl">
               {item.mediaType === "video" ? (
                 <video
                   ref={(el) => {
@@ -144,24 +146,24 @@ const Projects = () => {
                   muted
                   playsInline
                   preload="metadata"
-                  className="h-full w-full object-cover scale-95 group-hover:scale-100 transition-transform duration-500 ease-in-out rounded-lg"
+                  className="h-full w-full object-cover  rounded-lg"
                 />
               ) : (
                 <img
                   src={item.media}
                   alt={`${item.name} project preview`}
                   loading="lazy"
-                  className="h-full w-full object-cover scale-95 group-hover:scale-100 transition-transform duration-500 ease-in-out rounded-lg"
+                  className="h-full w-full object-cover rounded-lg"
                 />
               )}
             </div>
 
             <div className="my-2 p-2">
-              <h2 className="text-primary text-lg tracking-wide">
+              <h2 className="group-hover:translate-x-1 text-primary text-lg font-semibold transition-all duration-300 ease-in-out">
                 {item.name}
               </h2>
 
-              <p className="text-secondary text-sm">
+              <p className="group-hover:translate-x-1 text-secondary text-base leading-[1.7] tracking-tight transition-all duration-300 ease-in-out">
                 {item.description}
               </p>
 
