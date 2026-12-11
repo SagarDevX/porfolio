@@ -14,7 +14,7 @@ import {
   IconBrandNextjs,
   IconBrandTypescript,
   IconBrandGithub,
-  IconSparkles2   ,
+  IconSparkles2,
 } from "@tabler/icons-react"
 
 type Project = {
@@ -38,7 +38,7 @@ const projects: Project[] = [
     tech: [
       { name: "Next.js", icon: IconBrandNextjs, color: "#000000" },
       { name: "Tailwind CSS", icon: IconBrandTailwind, color: "#38BDF8" },
-      { name: "Gemini API", icon: IconSparkles2 , color: "#EA4335" },
+      { name: "Gemini API", icon: IconSparkles2, color: "#EA4335" },
     ],
   },
   {
@@ -96,9 +96,10 @@ const cardVariants: Variants = {
   },
 }
 
+const MotionLink = motion.create(Link)
+
 const Projects = () => {
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([])
-  const MotionLink = motion(Link)
 
   return (
     <div className="mb-4 ">
@@ -106,7 +107,7 @@ const Projects = () => {
         variants={containerVariants}
         initial="hidden"
         whileInView="show"
-        viewport={{ amount: 0.03 }}
+        viewport={{ amount: 0.03, once: true }}
         className="grid grid-cols-1 md:grid-cols-3 grid-rows-1 -mt-3 gap-4 min-h-80"
       >
         {projects.map((item, idx) => (
