@@ -5,6 +5,7 @@ import Navbar from "./components/Navbar";
 import ThemeProvider from "./components/ThemeProvider";
 import BottomBlur from "./components/BottomBlur";
 import ClickSound from "./components/ClickSound";
+import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({
   weight: ["400", "500", "600", "700", "800", "900"],
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Navbar />
           <ClickSound/>
           {children}
+          <Analytics />
           <BottomBlur/>
         </ThemeProvider>
       </body>
